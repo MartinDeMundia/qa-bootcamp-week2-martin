@@ -18,7 +18,7 @@ export class SearchPage {
   }
 
   async fillSearchBox() {
-    await this.search.fill('saw')
+    await this.search.fill('power saw')
     await this.searchBtn.click()
   }
 
