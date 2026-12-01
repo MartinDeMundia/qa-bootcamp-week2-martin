@@ -26,4 +26,25 @@ export class ProductListPage {
       .map(name => name.trim())
       .filter(name => name.length > 0);
   }
+
+async filterByCategory(categoryName: string) {
+        const categoryFilter = this.page
+            .locator('.checkbox')
+            .filter({ hasText: categoryName });
+
+        const count = await categoryFilter.count();
+
+        console.log(`Matching category elements: ${count}`);
+
+        for (let i = 0; i < count; i++) {
+            console.log(
+                `Match ${i + 1}:`,
+                await categoryFilter.nth(i).evaluate(element => element.outerHTML)
+            );
+        }
+
+        await categoryFilter.last().click();
+    }
+
+
 }
