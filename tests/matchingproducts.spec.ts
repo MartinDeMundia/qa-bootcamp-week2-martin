@@ -26,6 +26,20 @@ test('should return only products containing pliers in their names', async ({ pa
 });
 
 
+test('Searching for a nonexistent product returns no results', async ({ page }) => {
+  await page.goto('https://practicesoftwaretesting.com/');
+
+  // Enter a product name that should not exist
+  await page.locator('[data-test="search-query"]').fill('xyznonexistent123');
+
+  // Submit the search
+  await page.locator('[data-test="search-submit"]').click();
+
+  // Verify that no product cards are displayed
+  await expect(page.locator('[data-test="no-results"]')).toHaveText('There are no products found.');
+});
+
+
 
 
 
