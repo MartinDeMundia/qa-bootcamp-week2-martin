@@ -11,10 +11,10 @@ test.describe('Practice Software Testing - Toolshop - v5.0', () => {
     await page.goto(`${baseURL}/auth/login`);
 
     await page.getByRole('textbox', { name: /email/i })
-      .fill('mugambi@gmail.com');
+      .fill('mugambi.m.mundia@gmail.coms');
 
     await page.getByLabel(/password/i)
-      .fill('WrongPassword123!');
+      .fill('mugambiQAEngineer!!1234+_');
 
     await page.getByRole('button', { name: /login/i }).click();
 
