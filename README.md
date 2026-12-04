@@ -1,54 +1,81 @@
-# QA Bootcamp – Week 2 | Mugambi M. Mundia
+# QA Bootcamp Week 2 Starter
 
-Playwright UI and API automation tests for Practice Software Testing Toolshop.
+This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+
+- TypeScript
+- Playwright (UI testing)
+- Postman (API testing)
+- The Toolshop REST API
+
+There are no tests in this repo. You will write them during the week.
 
 ## Prerequisites
 
-- Node.js
-- npm
-- Git
+Install these before you start:
 
-## Setup and Running Tests
+- [Node.js](https://nodejs.org/) (the current LTS version)
+- [Git](https://git-scm.com/)
+- [VS Code](https://code.visualstudio.com/)
 
-### 1. Install dependencies and Chromium
+## Setup
 
-```bash
-npm install
-npx playwright install chromium
-```
+Run these steps in order from a terminal.
 
-### 2. Configure environment variables
+1. Clone the repo and open the folder:
 
-Copy the example environment file:
+   ```bash
+   git clone <repo-url>
+   cd qa-bootcamp-week2-starter
+   ```
 
-```bash
-cp .env.example .env
-```
+2. Install the dependencies:
 
-### 3. Run the complete test suite
+   ```bash
+   npm install
+   ```
 
-```bash
-npm test
-```
+3. Install the Chromium browser for Playwright:
 
-## Test Coverage
+   ```bash
+   npx playwright install chromium
+   ```
 
-The suite includes:
+4. Copy `.env.example` to `.env`:
 
-- Homepage title verification
-- Product search
-- Invalid login validation
-- Page Object Model testing
-- Cart creation and product addition through the API
-- Nonexistent cart API validation (404)
+   ```bash
+   cp .env.example .env
+   ```
 
-## Project Structure
+   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
 
-- `tests/` – Playwright test files
-- `tests/pages/` – Page Object Model classes
-- `playwright.config.ts` – Playwright configuration
-- `.env.example` – Example environment configuration
+5. Check that your setup works:
 
-## Test Reports
+   ```bash
+   npm run check
+   ```
 
-Playwright test results are generated in the test results directory.
+   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+
+> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+
+## Folders
+
+| Folder     | What it is for |
+|------------|----------------|
+| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
+| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+
+## Scripts
+
+- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
+- `npm test`: runs the Playwright tests in `tests/`.
+
+#### Week 2 – Day 6: TypeScript Basics & Profile Validator
+
+## src/ts-basics/: 
+Core TypeScript exercises practicing primitive types, type aliases, optional properties, and typed functions.
+
+## src/profile-validator.ts:
+
+
+Defines a typed UserProfile model and an isNotified(user) helper using optional chaining (?.) and (??) to safely handle missing settings or notifications fields without runtime errors.
